@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BdOI 2026 - 3-Month Senior Division Prep Plan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --dark: #1e293b;
+            --light: #f1f5f9;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .hero {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .meta-item {
+            background: var(--light);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .section h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .section h3 {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .resource-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .resource-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .resource-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .resource-card li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+            margin-top: 2rem;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 1.5rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            border: 4px solid var(--primary);
+        }
+
+        .week-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .session {
+            background: white;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .session h4 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 0.2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .stat-card h3 {
+            color: white;
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        .stat-card p {
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--warning);
+            margin: 1rem 0;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--success);
+            margin: 1rem 0;
+        }
+
+        .danger-box {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--danger);
+            margin: 1rem 0;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+        }
+
+        .progress-tracker {
+            margin-top: 2rem;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: width 0.3s;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: background 0.3s;
+        }
+
+        .checklist li:hover {
+            background: var(--light);
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .checkbox.checked {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .checkbox.checked:after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+        }
+
+        .month-tab {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem 2rem;
+            background: var(--light);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer {
+            background: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 20px;
+            margin-top: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .motivational-quote {
+            background: linear-gradient(135deg, var(--accent), var(--danger));
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-style: italic;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+            .resources-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .timeline { padding-left: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">🏆 BdOI 2026 Prep</div>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#strategy">Strategy</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>🏆 3-Month BdOI Senior Division Preparation Plan</h1>
+            <p style="font-size: 1.2rem; color: #64748b; margin-top: 1rem;">
+                Your Complete Roadmap to Bangladesh Informatics Olympiad Success
+            </p>
+            <div class="hero-meta">
+                <div class="meta-item">📅 Target: January 2026</div>
+                <div class="meta-item">💻 Language: C Programming</div>
+                <div class="meta-item">⏰ Schedule: 5 days/week × 30 min</div>
+                <div class="meta-item">🎯 Level: Senior Division</div>
+            </div>
+        </div>
+
+        <div class="section" id="overview">
+            <h2>📊 Progress Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>12</h3>
+                    <p>Weeks of Training</p>
+                </div>
+                <div class="stat-card">
+                    <h3>60</h3>
+                    <p>Learning Sessions</p>
+                </div>
+                <div class="stat-card">
+                    <h3>300+</h3>
+                    <p>Problems to Solve</p>
+                </div>
+                <div class="stat-card">
+                    <h3>10+</h3>
+                    <p>Mock Contests</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="resources">
+            <h2>📚 Essential Resources</h2>
+            
+            <h3>Programming & Practice Platforms</h3>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h4>🌐 Codeforces</h4>
+                    <p>Main practice platform, start with Div 3/4 contests</p>
+                    <a href="https://codeforces.com" target="_blank" style="color: var(--primary);">Visit →</a>
+                </div>
+                <div class="resource-card">
+                    <h4>📝 CSES Problem Set</h4>
+                    <p>Structured problems, perfect for olympiad prep</p>
+                    <a href="https://cses.fi/problemset" target="_blank" style="color: var(--primary);">Visit →</a>
+                </div>
+                <div class="resource-card">
+                    <h4>🇧🇩 Toph</h4>
+                    <p>Bangladeshi platform with BdOI-style problems</p>
+                    <a href="https://toph.co" target="_blank" style="color: var(--primary);">Visit →</a>
+                </div>
+                <div class="resource-card">
+                    <h4>🎌 AtCoder</h4>
+                    <p>Excellent beginner contests (ABC series)</p>
+                    <a href="https://atcoder.jp" target="_blank" style="color: var(--primary);">Visit →</a>
+                </div>
+                <div class="resource-card">
+                    <h4>📖 USACO Guide</h4>
+                    <p>Best structured curriculum for olympiads</p>
+                    <a href="https://usaco.guide" target="_blank" style="color: var(--primary);">Visit →</a>
+                </div>
+                <div class="resource-card">
+                    <h4>🧮 CP-Algorithms</h4>
+                    <p>Comprehensive algorithm explanations</p>
+                    <a href="https://cp-algorithms.com" target="_blank" style="color: var(--primary);">Visit →</a>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">🛠️ Tools Setup</h3>
+            <div class="checklist">
+                <li>
+                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                    <span><strong>Compiler:</strong> Install GCC (MinGW for Windows / gcc for Linux)</span>
+                </li>
+                <li>
+                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                    <span><strong>IDE:</strong> Setup VS Code or Code::Blocks</span>
+                </li>
+                <li>
+                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                    <span><strong>Accounts:</strong> Create accounts on Codeforces, CSES, Toph</span>
+                </li>
+            </div>
+        </div>
+
+        <div class="section" id="schedule">
+            <h2>📅 Complete Training Schedule</h2>
+            
+            <div class="month-tab">
+                <button class="tab-btn active" onclick="showMonth(1)">Month 1: Fundamentals</button>
+                <button class="tab-btn" onclick="showMonth(2)">Month 2: Algorithms</button>
+                <button class="tab-btn" onclick="showMonth(3)">Month 3: Advanced</button>
+            </div>
+
+            <div id="month1" class="tab-content active">
+                <h3>📘 MONTH 1: C Programming + Basic Problem Solving</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="week-header">Week 1: C Basics & Input/Output</div>
+                        <p><strong>Goal:</strong> Write and run your first C programs</p>
+                        
+                        <div class="session">
+                            <h4>Monday - Setup & First Program</h4>
+                            <p>Install compiler, Setup IDE, Write "Hello World"</p>
+                            <div><span class="tag">Setup</span><span class="tag">Basics</span></div>
+                        </div>
+                        
+                        <div class="session">
+                            <h4>Tuesday - Variables & Data Types</h4>
+                            <p>Learn int, float, char, double, sizeof()</p>
+                            <div><span class="tag">Variables</span><span class="tag">Types</span></div>
+                        </div>
+                        
+                        <div class="session">
+                            <h4>Wednesday - Input & Operators</h4>
+                            <p>scanf(), arithmetic, comparison, logical operators</p>
+                            <div><span class="tag">I/O</span><span class="tag">Operators</span></div>
+                        </div>
+                        
+                        <div class="session">
+                            <h4>Friday - Conditionals (if-else)</h4>
+                            <p>if, if-else, nested conditions, ternary operator</p>
+                            <div><span class="tag">Conditionals</span><span class="tag">Logic</span></div>
+                        </div>
+                        
+                        <div class="session">
+                            <h4>Saturday - Practice & switch-case</h4>
+                            <p>Solve A+B, Max/Min, Temperature converter</p>
+                            <div><span class="tag">Practice</span><span class="tag">Problems</span></div>
+                        </div>
+                        
+                        <div class="success-box">
+                            <strong>Weekend Contest:</strong> Participate in Codeforces Div 4 or solve 5 easy problems
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="week-header">Week 2: Loops & Basic Problem Solving</div>
+                        <p><strong>Goal:</strong> Master iteration and solve pattern problems</p>
+                        
+                        <div class="session">
+                            <h4>Sessions Include:</h4>
+                            <ul>
+                                <li>While Loop patterns and control flow</li>
+                                <li>For Loop and nested loops</li>
+                                <li>Pattern printing (stars, pyramids)</li>
+                                <li>Number theory problems (Prime, GCD, Factorial)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="success-box">
+                            <strong>Weekend:</strong> Solve 8-10 problems from CSES Introductory Problems
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="week-header">Week 3: Arrays & Strings</div>
+                        <p><strong>Goal:</strong> Handle collections of data</p>
+                        
+                        <div class="session">
+                            <h4>Key Topics:</h4>
+                            <ul>
+                                <li>Array declaration, initialization, operations</li>
+                                <li>Linear search, frequency counting</li>
+                                <li>String basics and string.h library</li>
+                                <li>Palindrome, vowel count, reverse operations</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="success-box">
+                            <strong>Weekend Contest:</strong> AtCoder Beginner Contest (ABC)
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="week-header">Week 4: Functions & Recursion</div>
+                        <p><strong>Goal:</strong> Write modular, reusable code</p>
+                        
+                        <div class="session">
+                            <h4>Learning Path:</h4>
+                            <ul>
+                                <li>Function declaration, parameters, return values</li>
+                                <li>Breaking problems into functions</li>
+                                <li>Recursion basics (factorial, fibonacci)</li>
+                                <li>Month 1 comprehensive review</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="danger-box">
+                            <strong>Weekend:</strong> Virtual contest on Codeforces Div 3 - Target A, B, C problems
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 Month 1 Goal:</strong> Solve 80+ problems, become comfortable with C syntax
+                </div>
+            </div>
+
+            <div id="month2" class="tab-content">
+                <h3>📗 MONTH 2: Algorithms & Data Structures</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="week-header">Week 5: Sorting & Searching</div>
+                        <p><strong>Goal:</strong> Master fundamental algorithms</p>
+                        
+                        <div class="session">
+                            <h4>Core Topics:</h4>
+                            <ul>
+                                <li>Bubble Sort & Selection Sort implementation</li>
+                                <li>Binary Search (iterative and recursive)</li>
+                                <li>Standard library qsort() function</li>
+                                <li>Two Pointers technique for pair problems</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="success-box">
+                            <strong>Weekend:</strong> CSES Sorting and Searching section (5-7 problems)
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="week-header">Week 6: Advanced Arrays & Prefix Sums</div>
+                        <p><strong>Goal:</strong> Optimize array operations</p>
+                        
+                        <div class="session">
+                            <h4>Advanced Techniques:</h4>
+                            <ul>
+                                <li>2D Arrays and matrix operations</li>
+                                <li>Prefix Sum for O(1) range queries</li>
+                                <li>Difference Arrays for range updates</li>
+                                <li>Sliding Window problems</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="week-header">Week 7: Basic Data Structures</div>
+                        <p><strong>Goal:</strong> Learn stack, queue, and their applications</p>
+                        
+                        <div class="session">
+                            <h4>Data Structures Covered:</h4>
+                            <ul>
+                                <li>Stack (LIFO) - balanced parentheses</li>
+                                <li>Queue (FIFO) - circular queue</li>
+                                <li>Linked List basics with pointers</li>
+                                <li>Mixed problems using these structures</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="success-box">
+                            <strong>Weekend Contest:</strong> Codeforces Div 3 or AtCoder ABC
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="week-header">Week 8: Graph Basics & Trees</div>
+                        <p><strong>Goal:</strong> Introduction to graph theory</p>
+                        
+                        <div class="session">
+                            <h4>Graph Fundamentals:</h4>
+                            <ul>
+                                <li>Graph representation (adjacency matrix/list)</li>
+                                <li>BFS (Breadth-First Search)</li>
+                                <li>DFS (Depth-First Search)</li>
+                                <li>Tree basics and traversals</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="success-box">
+                            <strong>Weekend:</strong> CSES Graph section (first 5 problems)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 Month 2 Goal:</strong> Solve 200+ problems total, understand core algorithms
+                </div>
+            </div>
+
+            <div id="month3" class="tab-content">
+                <h3>📕 MONTH 3: Advanced Topics & Contest Prep</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="week-header">Week 9: Dynamic Programming</div>
+                        <p><strong>Goal:</strong> Learn the most important algorithmic paradigm</p>
+                        
+                        <div class="session">
+                            <h4>DP Mastery:</h4>
+                            <ul>
+                                <li>DP concept, memoization vs tabulation</li>
+                                <li>1D DP (climbing stairs, house robber)</li>
+                                <li>0/1 Knapsack problem</li>
+                                <li>LIS, Coin Change patterns</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="success-box">
+                            <strong>Weekend:</strong> CSES Dynamic Programming section (5 problems)
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="week-header">Week 10: Greedy & Advanced Math</div>
+                        <p><strong>Goal:</strong> Learn when greedy approach works</p>
+                        
+                        <div class="session">
+                            <h4>Topics Covered:</h4>
+                            <ul>
+                                <li>Greedy strategy and interval scheduling</li>
+                                <li>Sieve of Eratosthenes for primes</li>
+                                <li>Modular arithmetic and exponentiation</li>
+                                <li>Combinatorics in programming</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="success-box">
+                            <strong>Weekend Contest:</strong> Full 2-hour virtual contest
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="week-header">Week 11: Advanced Algorithms</div>
+                        <p><strong>Goal:</strong> Master important olympiad algorithms</p>
+                        
+                        <div class="session">
+                            <h4>Advanced Topics:</h4>
+                            <ul>
+                                <li>Binary Search on answer</li>
+                                <li>Bit Manipulation and tricks</li>
+                                <li>String hashing and pattern matching</li>
+                                <li>Dijkstra's algorithm (if time permits)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="danger-box">
+                            <strong>Weekend:</strong> Previous BdOI problems or IOI practice
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="week-header">Week 12: Final Preparation</div>
+                        <p><strong>Goal:</strong> Contest readiness and confidence building</p>
+                        
+                        <div class="session">
+                            <h4>Final Week Focus:</h4>
+                            <ul>
+                                <li>Speed practice - solve problems quickly</li>
+                                <li>Debugging skills and edge cases</li>
+                                <li>Problem analysis without coding</li>
+                                <li>Weak topics review and template preparation</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="danger-box">
+                            <strong>Weekend:</strong> Full 4-hour mock contest (BdOI format)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <strong>💡 Month 3 Goal:</strong> Solve 300+ problems total, achieve contest readiness
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="strategy">
+            <h2>🎯 Contest Strategy for BdOI</h2>
+            
+            <h3>During Practice Contests</h3>
+            <div class="checklist">
+                <li>
+                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                    <span>Always solve A, B first (usually implementation)</span>
+                </li>
+                <li>
+                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                    <span>Read all problems in first 10-15 minutes</span>
+                </li>
+                <li>
+                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                    <span>Solve in order of difficulty</span>
+                </li>
+                <li>
+                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                    <span>Don't spend >30 min on one problem initially</span>
+                </li>
+                <li>
+                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                    <span>Come back to harder problems after solving easier ones</span>
+                </li>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Problem-Solving Approach</h3>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h4>1. Read Carefully</h4>
+                    <p>Understand constraints, samples, and edge cases</p>
+                </div>
+                <div class="resource-card">
+                    <h4>2. Think Before Coding</h4>
+                    <p>Plan your approach and algorithm</p>
+                </div>
+                <div class="resource-card">
+                    <h4>3. Start Simple</h4>
+                    <p>Brute force first if needed</p>
+                </div>
+                <div class="resource-card">
+                    <h4>4. Test with Examples</h4>
+                    <p>Use provided test cases</p>
+                </div>
+                <div class="resource-card">
+                    <h4>5. Consider Edge Cases</h4>
+                    <p>Empty input, max values, single element</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Time Management (3-4 hours)</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <strong>First 15 min:</strong> Read all problems
+                </div>
+                <div class="timeline-item">
+                    <strong>Next 45 min:</strong> Solve 2 easiest problems
+                </div>
+                <div class="timeline-item">
+                    <strong>Next 90 min:</strong> Work on medium problems
+                </div>
+                <div class="timeline-item">
+                    <strong>Last 60 min:</strong> Attempt hard problems or optimize solutions
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💡 Study Tips & Best Practices</h2>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h4>✅ Do This</h4>
+                    <ul>
+                        <li>Build strong foundation first</li>
+                        <li>Implement solutions yourself</li>
+                        <li>Practice consistently daily</li>
+                        <li>Solve problems of varying difficulty</li>
+                        <li>Participate in contests regularly</li>
+                    </ul>
+                </div>
+                <div class="resource-card">
+                    <h4>❌ Avoid This</h4>
+                    <ul>
+                        <li>Skipping the basics</li>
+                        <li>Just reading solutions</li>
+                        <li>Ignoring time/space complexity</li>
+                        <li>Only practicing easy problems</li>
+                        <li>Giving up on hard problems too quickly</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">When You're Stuck</h3>
+            <div class="session">
+                <ol style="padding-left: 1.5rem;">
+                    <li>Re-read the problem statement</li>
+                    <li>Try small examples by hand</li>
+                    <li>Check constraints (hint for approach)</li>
+                    <li>Think about similar problems solved before</li>
+                    <li>After 30 min, read hints (not full solution)</li>
+                    <li>Implement and test thoroughly</li>
+                    <li>If still stuck, read solution but code it yourself</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔖 Quick Reference Guide</h2>
+            
+            <h3>Time Complexities (for N ≤ 10⁶)</h3>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h4>O(N²)</h4>
+                    <p>Works for N ≤ 10³</p>
+                </div>
+                <div class="resource-card">
+                    <h4>O(N log N)</h4>
+                    <p>Works for N ≤ 10⁶</p>
+                </div>
+                <div class="resource-card">
+                    <h4>O(N)</h4>
+                    <p>Works for N ≤ 10⁸</p>
+                </div>
+                <div class="resource-card">
+                    <h4>O(log N)</h4>
+                    <p>Works for any N</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Common Problem Patterns</h3>
+            <div class="tip-box">
+                <ul style="list-style: none; padding: 0;">
+                    <li><strong>Two numbers</strong> → usually O(N) or O(N log N)</li>
+                    <li><strong>Subarray/substring</strong> → sliding window or DP</li>
+                    <li><strong>Counting/frequency</strong> → arrays or maps</li>
+                    <li><strong>Optimization</strong> → DP or greedy or binary search</li>
+                    <li><strong>Path/tree</strong> → DFS/BFS</li>
+                    <li><strong>Sorted array</strong> → binary search</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Essential Code Templates</h3>
+            <div class="code-block">
+<pre>// GCD Function
+int gcd(int a, int b) {
+    return b == 0 ? a : gcd(b, a % b);
+}
+
+// Prime Check
+int isPrime(int n) {
+    if (n <= 1) return 0;
+    for (int i = 2; i * i <= n; i++)
+        if (n % i == 0) return 0;
+    return 1;
+}
+
+// Binary Search
+int binarySearch(int arr[], int n, int x) {
+    int l = 0, r = n - 1;
+    while (l <= r) {
+        int mid = l + (r - l) / 2;
+        if (arr[mid] == x) return mid;
+        if (arr[mid] < x) l = mid + 1;
+        else r = mid - 1;
+    }
+    return -1;
+}</pre>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🏅 Final Week Before BdOI</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="week-header">5 Days Before</div>
+                    <ul>
+                        <li>Solve previous year BdOI problems</li>
+                        <li>Time yourself strictly</li>
+                        <li>Practice writing code quickly and correctly</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="week-header">2 Days Before</div>
+                    <ul>
+                        <li>Light practice only (2-3 easy problems)</li>
+                        <li>Review common algorithms</li>
+                        <li>Prepare your template code</li>
+                    </ul>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="week-header">1 Day Before</div>
+                    <div class="danger-box">
+                        <strong>REST!</strong> Don't study heavily. Review strategy, prepare items, sleep well.
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="week-header">Contest Day</div>
+                    <div class="success-box">
+                        <ul style="margin: 0;">
+                            <li>Eat well before contest</li>
+                            <li>Arrive early</li>
+                            <li>Stay calm and focused</li>
+                            <li>Read ALL problems first</li>
+                            <li>Manage time wisely</li>
+                            <li>Don't panic if problems seem hard</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="motivational-quote">
+            "Programming is a skill that improves with practice. Every problem you solve makes you better. Trust the process, stay consistent, and you'll be amazed at your progress in 3 months!"
+        </div>
+
+        <div class="section">
+            <h2>📈 Track Your Progress</h2>
+            
+            <h3>Weekly Goals</h3>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h4>Week 1-4</h4>
+                    <p><strong>Target:</strong> 20-25 problems</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%" id="progress1">0%</div>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <h4>Week 5-8</h4>
+                    <p><strong>Target:</strong> 25-30 problems</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%" id="progress2">0%</div>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <h4>Week 9-12</h4>
+                    <p><strong>Target:</strong> 30-40 problems</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%" id="progress3">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Monthly Milestones</h3>
+            <div class="checklist">
+                <li>
+                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                    <span><strong>Month 1:</strong> Comfortable with C syntax, solved 80+ problems</span>
+                </li>
+                <li>
+                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                    <span><strong>Month 2:</strong> Understand core algorithms, solved 200+ problems total</span>
+                </li>
+                <li>
+                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                    <span><strong>Month 3:</strong> Contest-ready, solved 300+ problems total</span>
+                </li>
+            </div>
+        </div>
+
+        <div class="motivational-quote">
+            "Good luck for BdOI 2026! You've got this! 🚀"
+        </div>
+
+        <div class="footer">
+            <h3>Stay Connected & Get Support</h3>
+            <p style="margin-top: 1rem;">Join BdOI communities on Facebook, participate in discussions, and never hesitate to ask for help!</p>
+            <p style="margin-top: 1rem; color: #64748b;">
+                <strong>Remember:</strong> Consistency > Intensity | Every day counts | Trust the process
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function showMonth(monthNum) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById('month' + monthNum).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+        }
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
